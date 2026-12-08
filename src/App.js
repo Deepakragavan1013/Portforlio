@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
-const NAV_ITEMS = ["About","Education","Skills","Internships","Projects","Publications","Certifications","Contact"];
-const ROLES = ["CSE Graduate","Frontend Developer","Full Stack Developer","Data Analyst"];
+const NAV_ITEMS = ["About","Education","Skills","Experience","Internships","Projects","Publications","Certifications","Contact"];
+const ROLES = ["Full Stack Developer","Software Developer","Frontend Developer","Data Analyst"];
 
 const SKILLS = [
   { name: "HTML & CSS",          level: 90, category: "Web"   },
@@ -9,6 +9,8 @@ const SKILLS = [
   { name: "TypeScript",          level: 72, category: "Web"   },
   { name: "React / Next.js",     level: 80, category: "Web"   },
   { name: "Tailwind CSS",        level: 78, category: "Web"   },
+  { name: "PHP",                 level: 82, category: "Web"   },
+  { name: "Laravel",             level: 78, category: "Web"   },
   { name: "Node.js & REST APIs", level: 75, category: "Web"   },
   { name: "Python",              level: 90, category: "Data"  },
   { name: "SQL (MySQL, SQLite)", level: 85, category: "Data"  },
@@ -23,6 +25,27 @@ const EDUCATION = [
   { degree:"B.E. Computer Science & Engineering (Data Science)", school:"Annamalai University",                                          year:"2021–2025", score:"8.7 CGPA", icon:"🎓" },
   { degree:"HSC — Class 12",  school:"Sri Vidya Mandir Matric Hr. Sec. School, Gurusamipalayam", year:"2019–2021", score:"89%",      icon:"📚" },
   { degree:"SSLC — Class 10", school:"Government Higher Secondary School, Singalandapuram",      year:"2018–2019", score:"87%",      icon:"🏫" },
+];
+
+/* ── Recent / current work ── */
+const EXPERIENCE = [
+  {
+    company:"Hirelyz Business Solutions Private Limited (HBSPL)",
+    role:"Full Stack Developer",
+    duration:"May 2026 – Present · Full-time", // TODO: add your start month, e.g. "Jan 2026 – Present"
+    color:"#22c55e", icon:"🚀",
+    points:[
+      "Building and maintaining production products end to end: Hirely (job portal), Recruity (HRM SaaS) and Hirely (job portal)",
+      "Developed Recruity features in PHP/Laravel: selfie clock-in/out with face detection, GPS location tracking, HR documents module, CTC-based payroll with payslip PDFs, and attendance calendar",
+      "Implemented Google OAuth login/signup, SEO structured data (JSON-LD for jobs, blogs and articles) and nightly sitemap generation",
+      "Deployed and maintained apps on AWS EC2 (Nginx, PHP-FPM) and Hostinger, including backups, cron jobs, caching and performance tuning",
+    ],
+    links:[
+      { label:"Recruity", url:"https://recruity.in" },
+      { label:"Hirely",   url:"https://hirely.in" },
+      // { label:"HireYa",   url:"https://hireya.in" },
+    ],
+  },
 ];
 
 const INTERNSHIPS = [
@@ -58,18 +81,38 @@ const INTERNSHIPS = [
 
 const PROJECTS = [
   {
-  title: "HireHub",
-  subtitle: "Full Stack Project | React · Node.js · MongoDB · JWT",
-  description: "A full-stack job board platform for tech roles in India. Employers can post and manage jobs while job seekers can search, filter, apply with resume upload and track application status in real time. Features role-based authentication, REST API with 10+ endpoints, and PDF resume upload.",
-  tags: ["React", "Node.js", "Express", "MongoDB", "JWT Auth", "Tailwind CSS", "REST API", "Multer"],
-  color: "#2563eb",
-  icon: "💼",
-  links: [
-    { label: "Live Demo", url: "https://hirehub-delta.vercel.app/" },
-    { label: "GitHub", url: "https://github.com/Deepakragavan1013/HireHub" },
-  ],
-},
-    {
+    title:"Recruity — HRM SaaS Platform",
+    subtitle:"Production Project | HBSPL | PHP · Laravel",
+    description:"A live HR management SaaS platform. Features selfie-based clock-in/out with face detection, GPS location tracking, HR documents with file upload, CTC-based payroll with PAN/UAN fields and payslip PDFs, attendance calendar, notifications and role-based permissions.",
+    tags:["PHP","Laravel","face-api.js","GPS Tracking","Payroll","SaaS"],
+    color:"#22c55e", icon:"🧑‍💼",
+    links:[
+      { label:"Live Site", url:"https://recruity.in" },
+    ],
+  },
+  {
+    title:"Hirely — Job Portal",
+    subtitle:"Production Project | HBSPL | PHP · Laravel · React",
+    description:"A live job portal connecting candidates and companies. Features Google login/signup, job posting and search, blog and articles, SEO-optimized pages with JSON-LD structured data, email notifications and a mobile API. Deployed on AWS EC2 with Nginx.",
+    tags:["PHP","Laravel","React","Google OAuth","SEO","AWS EC2","Nginx"],
+    color:"#0ea5e9", icon:"🧭",
+    links:[
+      { label:"Live Site", url:"https://hirely.in" },
+    ],
+  },
+  {
+    title: "HireHub",
+    subtitle: "Full Stack Project | React · Node.js · MongoDB · JWT",
+    description: "A full-stack job board platform for tech roles in India. Employers can post and manage jobs while job seekers can search, filter, apply with resume upload and track application status in real time. Features role-based authentication, REST API with 10+ endpoints, and PDF resume upload.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "JWT Auth", "Tailwind CSS", "REST API", "Multer"],
+    color: "#2563eb",
+    icon: "💼",
+    links: [
+      { label: "Live Demo", url: "https://hirehub-delta.vercel.app/" },
+      { label: "GitHub", url: "https://github.com/Deepakragavan1013/HireHub" },
+    ],
+  },
+  {
     title:"Live Weather App",
     subtitle:"Personal Project | React · OpenWeatherMap API",
     description:"A real-time weather application built with React. Features city search, 5-day forecast, °C/°F toggle, geolocation auto-detect, search history with localStorage, and animated skeleton loading. Deployed on Vercel.",
@@ -155,7 +198,7 @@ function FadeIn({ children, delay = 0, style = {} }) {
   const ref = useRef();
   const v = useIntersection(ref);
   return (
-    <div ref={ref} style={{ opacity:v?1:0, transform:v?"translateY(0)":"translateY(22px)", transition:`opacity .6s ease ${delay}s, transform .6s ease ${delay}s`, ...style }}>
+    <div ref={ref} className="fadein" style={{ opacity:v?1:0, transform:v?"translateY(0)":"translateY(22px)", transition:`opacity .6s ease ${delay}s, transform .6s ease ${delay}s`, ...style }}>
       {children}
     </div>
   );
@@ -183,7 +226,7 @@ function SkillBar({ skill }) {
   const color = C[skill.category] || "#f59e0b";
   return (
     <div ref={ref} className="card">
-      <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}>
+      <div style={{display:"flex",justifyContent:"space-between",gap:8,marginBottom:8}}>
         <span style={{fontSize:".85rem",fontWeight:600}}>{skill.name}</span>
         <span style={{fontSize:"11px",color,fontWeight:700}}>{skill.level}%</span>
       </div>
@@ -207,6 +250,8 @@ export default function Portfolio() {
   const [menuOpen,setMenuOpen] = useState(false);
   const [form,setForm] = useState({name:"",email:"",message:""});
   const [sent,setSent] = useState(false);
+  const [sending,setSending] = useState(false);
+  const [error,setError] = useState("");
 
   useEffect(() => {
     const onScroll = () => {
@@ -216,51 +261,83 @@ export default function Portfolio() {
         if (el && el.offsetTop <= y) { setActive(NAV_ITEMS[i]); break; }
       }
     };
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive:true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // close mobile menu when resizing to desktop, and lock page scroll while it's open
+  useEffect(() => {
+    const onResize = () => { if (window.innerWidth >= 1200) setMenuOpen(false); };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
   const go = (id) => {
     document.getElementById(id.toLowerCase())?.scrollIntoView({behavior:"smooth"});
     setMenuOpen(false);
   };
 
+  const submit = async () => {
+    setError("");
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setError("Please fill in your name, email and message.");
+      return;
+    }
+    setSending(true);
+    try {
+      const r = await fetch("https://formspree.io/f/mkgrwvvw",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(form)});
+      if (r.ok) setSent(true);
+      else setError("Could not send the message. Please email me directly.");
+    } catch {
+      setError("Network error. Please try again or email me directly.");
+    }
+    setSending(false);
+  };
+
   return (
-    <div style={{fontFamily:"'DM Sans',sans-serif",background:"#09090f",color:"#e8e6f0",minHeight:"100vh"}}>
+    <div style={{fontFamily:"'DM Sans',sans-serif",background:"#09090f",color:"#e8e6f0",minHeight:"100vh",overflowX:"hidden"}}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=Syne:wght@700;800&display=swap');
 
         /* ── reset ── */
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth}
-        body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+        body{overflow-x:hidden}
         img{max-width:100%;display:block}
         a{color:inherit;text-decoration:none}
         button{font-family:inherit}
+        section[id]{scroll-margin-top:56px}
         ::-webkit-scrollbar{width:3px}
         ::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:2px}
+        :focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
 
         /* ── reusable ── */
-        .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.25rem;transition:border-color .3s,transform .3s,box-shadow .3s}
+        .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.25rem;transition:border-color .3s,transform .3s,box-shadow .3s;min-width:0}
         .card:hover{border-color:rgba(245,158,11,.35);transform:translateY(-3px);box-shadow:0 12px 36px rgba(245,158,11,.07)}
         .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:600;background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.22);margin:2px}
         .sh{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-1px;margin-bottom:.25rem}
         .sl{width:44px;height:4px;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:2px;margin-bottom:2rem}
-        .lbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:8px;font-size:11.5px;color:#f59e0b;transition:all .2s;cursor:pointer;white-space:nowrap}
+        .lbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:8px;font-size:11.5px;color:#f59e0b;transition:all .2s;cursor:pointer;white-space:nowrap}
         .lbtn:hover{background:rgba(245,158,11,.22)}
-        .cinput{width:100%;padding:12px 15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#e8e6f0;font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+        .cinput{width:100%;padding:12px 15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#e8e6f0;font-family:inherit;font-size:16px;outline:none;transition:border-color .2s}
         .cinput:focus{border-color:#f59e0b}
         .cinput::placeholder{color:#5a5470}
+        .herogrid>*{min-width:0}
+        #about{min-height:100svh!important}
 
         /* ── nav ── */
-        .npill{padding:6px 11px;border-radius:30px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border:none;background:transparent;color:#9991b0;white-space:nowrap}
+        .npill{padding:6px 10px;border-radius:30px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border:none;background:transparent;color:#9991b0;white-space:nowrap}
         .npill.act,.npill:hover{background:rgba(245,158,11,.15);color:#f59e0b}
         .hirebtn{position:relative;overflow:hidden;padding:8px 16px;border-radius:30px;font-size:12.5px;font-weight:700;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#000;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 18px rgba(245,158,11,.35);transition:transform .2s,box-shadow .2s;white-space:nowrap;text-decoration:none;flex-shrink:0}
         .hirebtn::after{content:'';position:absolute;top:-50%;left:-75%;width:50%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:sweep 2.8s ease-in-out infinite}
         .hirebtn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,158,11,.5)}
-        .hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:transparent;flex-shrink:0}
+        .hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:transparent;flex-shrink:0}
         .hburg span{width:20px;height:2px;background:#e8e6f0;border-radius:2px;transition:all .3s;display:block}
-        .mmenu{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(9,9,15,.98);backdrop-filter:blur(20px);padding:.75rem 1rem;z-index:98;flex-direction:column;gap:2px;overflow-y:auto}
+        .mmenu{display:none;position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(9,9,15,.98);backdrop-filter:blur(20px);padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));z-index:98;flex-direction:column;gap:2px;overflow-y:auto;-webkit-overflow-scrolling:touch}
         .mmenu.open{display:flex}
 
         /* ── hero name ── */
@@ -285,39 +362,43 @@ export default function Portfolio() {
 
         /* ════════════════════════════════════
            RESPONSIVE BREAKPOINTS
-           ════════════════════════════════════
-
-           xs   : < 480px   (small phones)
-           sm   : 480–767px (large phones)
-           md   : 768–1023px (tablets / iPads)
-           lg   : 1024–1279px (laptops)
-           xl   : 1280px+   (large screens)
-        */
+           xl : 1280px+      large screens
+           lg : 1200–1279px  laptops
+           md : 768–1199px   tablets / small laptops (hamburger menu)
+           sm : 480–767px    large phones
+           xs : < 480px      small phones
+           ════════════════════════════════════ */
 
         /* ── xl: large screens ── */
         @media(min-width:1280px){
           .herogrid{gap:5rem!important}
           .pring{width:210px!important;height:210px!important}
+          .npill{padding:6px 12px}
         }
 
-        /* ── md: tablets / iPads (768–1023) ── */
-        @media(max-width:1023px){
+        /* ── hamburger menu below 1200 (9 nav items need the room) ── */
+        @media(max-width:1199px){
           .navlinks{display:none!important}
           .hburg{display:flex!important}
+        }
+
+        /* ── md: tablets (≤1023) ── */
+        @media(max-width:1023px){
           .herogrid{grid-template-columns:1fr!important;text-align:center;gap:2rem!important}
+          .herogrid p{margin-left:auto;margin-right:auto}
           .profside{justify-content:center!important;order:-1}
           .herobtns{justify-content:center!important}
           .herobadge{justify-content:center!important}
           .orbitring{display:none!important}
           .pring{width:150px!important;height:150px!important}
-          .statsgrid{grid-template-columns:repeat(4,1fr)!important;gap:.6rem!important}
-          .contactgrid{grid-template-columns:1fr 1fr!important}
+          .statsgrid{grid-template-columns:repeat(4,1fr)!important;gap:.6rem!important;width:100%;max-width:520px}
+          .contactgrid{grid-template-columns:1fr!important;gap:2rem!important}
           .projectsgrid{grid-template-columns:repeat(2,1fr)!important}
           .skillsgrid{grid-template-columns:repeat(2,1fr)!important}
           .certgrid{grid-template-columns:repeat(2,1fr)!important}
         }
 
-        /* ── sm: large phones (480–767) ── */
+        /* ── sm: large phones (≤767) ── */
         @media(max-width:767px){
           .hname{font-size:clamp(1.5rem,6vw,2.1rem)!important;letter-spacing:-.5px!important}
           .pring{width:120px!important;height:120px!important}
@@ -325,16 +406,17 @@ export default function Portfolio() {
           .projectsgrid{grid-template-columns:1fr!important}
           .skillsgrid{grid-template-columns:1fr!important}
           .certgrid{grid-template-columns:1fr!important}
-          .contactgrid{grid-template-columns:1fr!important}
           .pubcard{flex-direction:column!important;gap:.75rem!important}
           .hire-label{display:none}
           .hirebtn{padding:8px 10px!important;border-radius:50%!important;width:36px!important;height:36px!important;justify-content:center!important}
           .hirebtn::after{display:none}
           #about{padding:76px 4vw 48px!important}
           .herogrid{gap:1.5rem!important}
+          section[id]:not(#about){padding-top:52px!important;padding-bottom:52px!important}
+          .edcard{flex-direction:column!important}
         }
 
-        /* ── xs: small phones (< 480) ── */
+        /* ── xs: small phones (<480) ── */
         @media(max-width:479px){
           nav{padding:0 .85rem!important}
           .hname{font-size:clamp(1.25rem,7.5vw,1.7rem)!important;letter-spacing:0!important}
@@ -342,33 +424,58 @@ export default function Portfolio() {
           .statsgrid{grid-template-columns:repeat(2,1fr)!important;gap:.4rem!important}
           .card{padding:1rem!important}
           .sh{font-size:1.5rem!important}
-          .herobtns a,.herobtns button{padding:9px 14px!important;font-size:12.5px!important}
+          .herobtns{width:100%}
+          .herobtns a,.herobtns button{padding:9px 14px!important;font-size:12.5px!important;flex:1 1 auto;justify-content:center}
           .mmenu{padding:.5rem .75rem}
+          .lbtn{font-size:11px;padding:6px 10px}
+        }
+
+        /* ── very small / foldable (<360) ── */
+        @media(max-width:359px){
+          .statsgrid{grid-template-columns:1fr 1fr!important}
+          .hname{font-size:1.15rem!important}
+        }
+
+        /* ── landscape phones: don't force full-height hero ── */
+        @media(max-height:500px) and (orientation:landscape){
+          #about{min-height:auto!important}
+        }
+
+        /* ── touch devices: no hover lift ── */
+        @media(hover:none){
+          .card:hover{transform:none;box-shadow:none}
+        }
+
+        /* ── reduced motion ── */
+        @media(prefers-reduced-motion:reduce){
+          *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+          html{scroll-behavior:auto}
+          .fadein{opacity:1!important;transform:none!important}
         }
       `}</style>
 
       {/* ══ NAVBAR ══════════════════════════════════════════ */}
-      <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:100,background:"rgba(9,9,15,.95)",backdropFilter:"blur(22px)",borderBottom:"1px solid rgba(255,255,255,.06)",padding:"0 1.25rem",height:56,display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem"}}>
+      <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:100,background:"rgba(9,9,15,.95)",backdropFilter:"blur(22px)",borderBottom:"1px solid rgba(255,255,255,.06)",padding:"0 1.25rem",paddingLeft:"max(1.25rem, env(safe-area-inset-left))",paddingRight:"max(1.25rem, env(safe-area-inset-right))",height:56,display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem"}}>
 
         <button onClick={() => go("About")} style={{border:"none",background:"none",cursor:"pointer",fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:"clamp(.68rem,1.8vw,.9rem)",backgroundImage:"linear-gradient(135deg,#f59e0b,#ef4444)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",letterSpacing:".3px",whiteSpace:"nowrap",flexShrink:0,padding:0}}>
           DEEPAKRAGAVAN J
         </button>
 
-        <div className="navlinks" style={{display:"flex",gap:0,flexShrink:1,overflow:"hidden"}}>
+        <div className="navlinks" style={{display:"flex",gap:0,flexShrink:1,minWidth:0}}>
           {NAV_ITEMS.map(n => (
             <button key={n} className={`npill${active===n?" act":""}`} onClick={() => go(n)}>{n}</button>
           ))}
         </div>
 
         <div style={{display:"flex",alignItems:"center",gap:".5rem",flexShrink:0}}>
-          <a href="mailto:cf012deepakragavan@gmail.com" className="hirebtn">
+          <a href="mailto:cf012deepakragavan@gmail.com" className="hirebtn" aria-label="Hire me">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
               <polyline points="22,6 12,13 2,6"/>
             </svg>
             <span className="hire-label">Hire Me</span>
           </a>
-          <button className="hburg" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+          <button className="hburg" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
             <span style={{transform:menuOpen?"rotate(45deg) translate(5px,5px)":"none"}} />
             <span style={{opacity:menuOpen?0:1}} />
             <span style={{transform:menuOpen?"rotate(-45deg) translate(5px,-5px)":"none"}} />
@@ -380,14 +487,14 @@ export default function Portfolio() {
       <div className={`mmenu${menuOpen?" open":""}`}>
         {NAV_ITEMS.map(n => (
           <button key={n} className={`npill${active===n?" act":""}`} onClick={() => go(n)}
-            style={{textAlign:"left",width:"100%",padding:"11px 14px",borderRadius:10,fontSize:"14px"}}>
+            style={{textAlign:"left",width:"100%",padding:"12px 14px",borderRadius:10,fontSize:"14px"}}>
             {n}
           </button>
         ))}
         <div style={{borderTop:"1px solid rgba(255,255,255,.07)",marginTop:".6rem",paddingTop:".6rem"}}>
           <a href="mailto:cf012deepakragavan@gmail.com"
-            style={{display:"flex",alignItems:"center",gap:8,padding:"11px 14px",color:"#f59e0b",fontSize:"13px",fontWeight:600}}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            style={{display:"flex",alignItems:"center",gap:8,padding:"11px 14px",color:"#f59e0b",fontSize:"13px",fontWeight:600,wordBreak:"break-all"}}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{flexShrink:0}}>
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
               <polyline points="22,6 12,13 2,6"/>
             </svg>
@@ -421,7 +528,7 @@ export default function Portfolio() {
           <div>
             <div className="herobadge" style={{display:"inline-flex",alignItems:"center",gap:8,padding:"5px 13px",background:"rgba(245,158,11,.1)",borderRadius:30,border:"1px solid rgba(245,158,11,.2)",marginBottom:"1.2rem"}}>
               <span style={{width:7,height:7,borderRadius:"50%",background:"#22c55e",flexShrink:0,animation:"pglow 2s infinite"}} />
-              <span style={{fontSize:11.5,color:"#f59e0b",fontWeight:600}}>Open to Work</span>
+              <span style={{fontSize:11.5,color:"#f59e0b",fontWeight:600}}>Full Stack Developer at HBSPL</span>
             </div>
 
             <h1 className="hname" style={{fontSize:"clamp(1.8rem,3.2vw,3rem)",marginBottom:".8rem"}}>
@@ -433,7 +540,7 @@ export default function Portfolio() {
             </p>
 
             <p style={{fontSize:".9rem",color:"#7a7290",lineHeight:1.85,maxWidth:500,marginBottom:"1.8rem"}}>
-              Computer Science Engineering graduate specializing in Data Science. Builds production-ready web apps with Next.js, ML pipelines with Python, and insightful dashboards with Power BI & Tableau.
+              Full Stack Developer and Computer Science Engineering graduate (Data Science). Builds and ships production products with PHP/Laravel and React, web apps with Next.js, ML pipelines with Python, and dashboards with Power BI & Tableau.
             </p>
 
             <div className="herobtns" style={{display:"flex",gap:".75rem",flexWrap:"wrap"}}>
@@ -466,8 +573,8 @@ export default function Portfolio() {
             <div className="statsgrid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:".65rem"}}>
               {[
                 {n:"8.7",  l:"CGPA",         sub:null},
-                {n:"5+",   l:"Live Websites", sub:"via Internship"},
-                {n:"6+",   l:"Projects",      sub:null},
+                {n:"8+",   l:"Live Websites", sub:"Work + Internship"},
+                {n:"10+",  l:"Projects",      sub:null},
                 {n:"11+",  l:"Certs",         sub:null},
               ].map(({n,l,sub}) => (
                 <div key={l} className="card" style={{textAlign:"center",padding:".85rem .7rem"}}>
@@ -490,7 +597,7 @@ export default function Portfolio() {
           <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
             {EDUCATION.map((e,i) => (
               <FadeIn key={i} delay={i*.1}>
-                <div className="card" style={{display:"flex",gap:"1rem",alignItems:"flex-start"}}>
+                <div className="card edcard" style={{display:"flex",gap:"1rem",alignItems:"flex-start"}}>
                   <div style={{fontSize:"1.4rem",flexShrink:0,background:"rgba(245,158,11,.1)",width:46,height:46,borderRadius:12,display:"flex",alignItems:"center",justifyContent:"center"}}>{e.icon}</div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:".95rem",marginBottom:3}}>{e.degree}</div>
@@ -509,8 +616,37 @@ export default function Portfolio() {
         {/* SKILLS */}
         <section id="skills" style={{padding:"70px 0"}}>
           <FadeIn><div className="sh">Skills</div><div className="sl"/></FadeIn>
-          <div className="skillsgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(250px,1fr))",gap:".9rem"}}>
+          <div className="skillsgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(250px,100%),1fr))",gap:".9rem"}}>
             {SKILLS.map((s,i) => <FadeIn key={s.name} delay={i*.05}><SkillBar skill={s}/></FadeIn>)}
+          </div>
+        </section>
+
+        {/* EXPERIENCE */}
+        <section id="experience" style={{padding:"70px 0"}}>
+          <FadeIn><div className="sh">Experience</div><div className="sl"/></FadeIn>
+          <div style={{display:"flex",flexDirection:"column",gap:"1.1rem"}}>
+            {EXPERIENCE.map((ex,i) => (
+              <FadeIn key={i} delay={i*.1}>
+                <div className="card" style={{borderLeft:`3px solid ${ex.color}`}}>
+                  <div style={{display:"flex",gap:"1rem",alignItems:"flex-start",marginBottom:".9rem"}}>
+                    <span style={{fontSize:"1.5rem",flexShrink:0}}>{ex.icon}</span>
+                    <div style={{minWidth:0}}>
+                      <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:".97rem",lineHeight:1.4}}>{ex.company}</div>
+                      <div style={{color:ex.color,fontSize:".81rem",fontWeight:600}}>{ex.role}</div>
+                      <div style={{color:"#7a7290",fontSize:"11px",marginTop:2}}>📅 {ex.duration}</div>
+                    </div>
+                  </div>
+                  <ul style={{paddingLeft:"1.1rem",display:"flex",flexDirection:"column",gap:5,marginBottom:ex.links?".9rem":0}}>
+                    {ex.points.map((p,j) => <li key={j} style={{fontSize:".83rem",color:"#a09ab8",lineHeight:1.65}}>{p}</li>)}
+                  </ul>
+                  {ex.links && (
+                    <div style={{display:"flex",gap:".5rem",flexWrap:"wrap"}}>
+                      {ex.links.map(l => <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="lbtn">🔗 {l.label}</a>)}
+                    </div>
+                  )}
+                </div>
+              </FadeIn>
+            ))}
           </div>
         </section>
 
@@ -523,7 +659,7 @@ export default function Portfolio() {
                 <div className="card" style={{borderLeft:`3px solid ${it.color}`}}>
                   <div style={{display:"flex",gap:"1rem",alignItems:"flex-start",marginBottom:".9rem"}}>
                     <span style={{fontSize:"1.5rem",flexShrink:0}}>{it.icon}</span>
-                    <div>
+                    <div style={{minWidth:0}}>
                       <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:".97rem"}}>{it.company}</div>
                       <div style={{color:it.color,fontSize:".81rem",fontWeight:600}}>{it.role}</div>
                       <div style={{color:"#7a7290",fontSize:"11px",marginTop:2}}>📅 {it.duration}</div>
@@ -541,9 +677,9 @@ export default function Portfolio() {
         {/* PROJECTS */}
         <section id="projects" style={{padding:"70px 0"}}>
           <FadeIn><div className="sh">Projects</div><div className="sl"/></FadeIn>
-          <div className="projectsgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(290px,1fr))",gap:"1.1rem"}}>
+          <div className="projectsgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(290px,100%),1fr))",gap:"1.1rem"}}>
             {PROJECTS.map((p,i) => (
-              <FadeIn key={i} delay={i*.07}>
+              <FadeIn key={i} delay={Math.min(i,5)*.07}>
                 <div className="card" style={{height:"100%",display:"flex",flexDirection:"column",borderTop:`2px solid ${p.color}`}}>
                   <div style={{display:"flex",gap:".85rem",alignItems:"center",marginBottom:".7rem"}}>
                     <span style={{fontSize:"1.6rem",background:`${p.color}18`,padding:"7px",borderRadius:10,flexShrink:0}}>{p.icon}</span>
@@ -570,14 +706,14 @@ export default function Portfolio() {
           <FadeIn delay={.1}>
             <div className="card pubcard" style={{borderLeft:"3px solid #f59e0b",display:"flex",gap:"1.4rem",alignItems:"flex-start"}}>
               <div style={{fontSize:"2.2rem",flexShrink:0}}>📄</div>
-              <div>
+              <div style={{minWidth:0}}>
                 <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:"1rem",marginBottom:7,lineHeight:1.45}}>
                   Scalable Data Processing for Social Media Analysis with Sentiment Analysis
                 </div>
                 <div style={{color:"#9991b0",fontSize:".84rem",marginBottom:5}}><strong style={{color:"#f59e0b"}}>Journal:</strong> IJPREMS, Vol. 05, Issue 04, April 2025</div>
                 <div style={{color:"#9991b0",fontSize:".84rem",marginBottom:8}}><strong style={{color:"#f59e0b"}}>Paper ID:</strong> IJPREMS50400029837</div>
                 <a href="https://doi.org/10.58257/IJPREMS39784" target="_blank" rel="noreferrer"
-                  style={{display:"inline-flex",alignItems:"center",gap:6,color:"#f59e0b",fontSize:".84rem",fontWeight:600}}>
+                  style={{display:"inline-flex",alignItems:"center",gap:6,color:"#f59e0b",fontSize:".84rem",fontWeight:600,wordBreak:"break-all"}}>
                   🔗 DOI: 10.58257/IJPREMS39784
                 </a>
               </div>
@@ -588,12 +724,12 @@ export default function Portfolio() {
         {/* CERTIFICATIONS */}
         <section id="certifications" style={{padding:"70px 0"}}>
           <FadeIn><div className="sh">Certifications</div><div className="sl"/></FadeIn>
-          <div className="certgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(230px,1fr))",gap:".9rem"}}>
+          <div className="certgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(230px,100%),1fr))",gap:".9rem"}}>
             {CERTIFICATIONS.map((c,i) => (
-              <FadeIn key={i} delay={i*.04}>
-                <div className="card" style={{display:"flex",gap:".9rem",alignItems:"flex-start"}}>
+              <FadeIn key={i} delay={Math.min(i,6)*.04}>
+                <div className="card" style={{display:"flex",gap:".9rem",alignItems:"flex-start",height:"100%"}}>
                   <span style={{fontSize:"1.3rem",flexShrink:0}}>{c.icon}</span>
-                  <div>
+                  <div style={{minWidth:0}}>
                     <div style={{fontSize:".82rem",fontWeight:600,lineHeight:1.4,marginBottom:3}}>
                       {c.url
                         ? <a href={c.url} target="_blank" rel="noreferrer" style={{color:"#e8e6f0"}}>{c.title}</a>
@@ -615,7 +751,7 @@ export default function Portfolio() {
             <FadeIn delay={.1}>
               <div>
                 <p style={{color:"#9991b0",lineHeight:1.85,marginBottom:"1.6rem",fontSize:".9rem"}}>
-                  Actively looking for full-time opportunities in Data Analytics, Frontend Development, or ML Engineering. Let's connect!
+                  Open to new opportunities in Full Stack Development, Data Analytics, or ML Engineering. Let's connect!
                 </p>
                 <div style={{display:"flex",flexDirection:"column",gap:".9rem"}}>
                   {[
@@ -648,16 +784,15 @@ export default function Portfolio() {
                 </div>
               ) : (
                 <div style={{display:"flex",flexDirection:"column",gap:".85rem"}}>
-                  <input  className="cinput" placeholder="Full Name"      value={form.name}    onChange={e => setForm({...form,name:e.target.value})} />
-                  <input  className="cinput" placeholder="Email Address"  value={form.email}   onChange={e => setForm({...form,email:e.target.value})} />
+                  <input  className="cinput" placeholder="Full Name" autoComplete="name" value={form.name} onChange={e => setForm({...form,name:e.target.value})} />
+                  <input  className="cinput" type="email" inputMode="email" autoComplete="email" placeholder="Email Address" value={form.email} onChange={e => setForm({...form,email:e.target.value})} />
                   <textarea className="cinput" rows={5} placeholder="Your Message..." value={form.message} onChange={e => setForm({...form,message:e.target.value})} style={{resize:"vertical"}} />
+                  {error && <div role="alert" style={{fontSize:".8rem",color:"#ef4444"}}>{error}</div>}
                   <button
-                    onClick={async () => {
-                      const r = await fetch("https://formspree.io/f/mkgrwvvw",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
-                      if (r.ok) setSent(true);
-                    }}
-                    style={{padding:"13px",background:"linear-gradient(135deg,#f59e0b,#ef4444)",borderRadius:12,fontWeight:700,fontSize:14,color:"#000",border:"none",cursor:"pointer"}}>
-                    Send Message →
+                    onClick={submit}
+                    disabled={sending}
+                    style={{padding:"13px",background:"linear-gradient(135deg,#f59e0b,#ef4444)",borderRadius:12,fontWeight:700,fontSize:14,color:"#000",border:"none",cursor:sending?"wait":"pointer",opacity:sending?.7:1}}>
+                    {sending ? "Sending..." : "Send Message →"}
                   </button>
                 </div>
               )}
@@ -665,7 +800,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <footer style={{borderTop:"1px solid rgba(255,255,255,.06)",padding:"1.8rem 0",textAlign:"center",color:"#5a5470",fontSize:".82rem"}}>
+        <footer style={{borderTop:"1px solid rgba(255,255,255,.06)",padding:"1.8rem 0",paddingBottom:"calc(1.8rem + env(safe-area-inset-bottom))",textAlign:"center",color:"#5a5470",fontSize:".82rem"}}>
           Designed & Built by <span style={{color:"#f59e0b",fontWeight:700}}>Deepakragavan J</span> · {new Date().getFullYear()}
         </footer>
       </div>
