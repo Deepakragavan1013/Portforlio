@@ -3,22 +3,12 @@ import { useState, useEffect, useRef } from "react";
 const NAV_ITEMS = ["About","Education","Skills","Experience","Internships","Projects","Publications","Certifications","Contact"];
 const ROLES = ["Full Stack Developer","Software Developer","Frontend Developer","Data Analyst"];
 
-const SKILLS = [
-  { name: "HTML & CSS",          level: 90, category: "Web"   },
-  { name: "JavaScript",          level: 85, category: "Web"   },
-  { name: "TypeScript",          level: 72, category: "Web"   },
-  { name: "React / Next.js",     level: 80, category: "Web"   },
-  { name: "Tailwind CSS",        level: 78, category: "Web"   },
-  { name: "PHP",                 level: 82, category: "Web"   },
-  { name: "Laravel",             level: 78, category: "Web"   },
-  { name: "Node.js & REST APIs", level: 75, category: "Web"   },
-  { name: "Python",              level: 90, category: "Data"  },
-  { name: "SQL (MySQL, SQLite)", level: 85, category: "Data"  },
-  { name: "Microsoft Excel",     level: 82, category: "Data"  },
-  { name: "R Programming",       level: 70, category: "Data"  },
-  { name: "Machine Learning & NLP", level: 82, category: "AI/ML" },
-  { name: "Power BI & Tableau",  level: 80, category: "Viz"   },
-  { name: "Git & GitHub",        level: 85, category: "Tools" },
+const SKILL_GROUPS = [
+  { title:"Frontend",         icon:"🎨", color:"#06b6d4", items:["HTML & CSS","JavaScript","TypeScript","React / Next.js","Tailwind CSS"] },
+  { title:"Backend",          icon:"⚙️", color:"#22c55e", items:["PHP","Laravel","Node.js & REST APIs","SQL (MySQL, SQLite)"] },
+  { title:"Data & Analytics", icon:"📊", color:"#f59e0b", items:["Python","Microsoft Excel","R Programming","Power BI & Tableau"] },
+  { title:"AI / ML",          icon:"🧠", color:"#8b5cf6", items:["Machine Learning & NLP"] },
+  { title:"Tools",            icon:"🛠️", color:"#ec4899", items:["Git & GitHub"] },
 ];
 
 const EDUCATION = [
@@ -35,7 +25,8 @@ const EXPERIENCE = [
     duration:"May 2026 – Present · Full-time", // TODO: add your start month, e.g. "Jan 2026 – Present"
     color:"#22c55e", icon:"🚀",
     points:[
-      "Building and maintaining production products end to end: Hirely (job portal), Recruity (HRM SaaS) and Hirely (job portal)",
+      "Building and maintaining production products end to end: Hirely (job portal), Recruity (HRM SaaS) and InHire (hiring platform)",
+      "Built InHire for the company as a full stack project, with a Next.js frontend and a Django backend",
       "Developed Recruity features in PHP/Laravel: selfie clock-in/out with face detection, GPS location tracking, HR documents module, CTC-based payroll with payslip PDFs, and attendance calendar",
       "Implemented Google OAuth login/signup, SEO structured data (JSON-LD for jobs, blogs and articles) and nightly sitemap generation",
       "Deployed and maintained apps on AWS EC2 (Nginx, PHP-FPM) and Hostinger, including backups, cron jobs, caching and performance tuning",
@@ -43,6 +34,7 @@ const EXPERIENCE = [
     links:[
       { label:"Recruity", url:"https://recruity.in" },
       { label:"Hirely",   url:"https://hirely.in" },
+      { label:"InHire",   url:"https://inhire.in/" },
       // { label:"HireYa",   url:"https://hireya.in" },
     ],
   },
@@ -98,6 +90,16 @@ const PROJECTS = [
     color:"#0ea5e9", icon:"🧭",
     links:[
       { label:"Live Site", url:"https://hirely.in" },
+    ],
+  },
+  {
+    title:"InHire",
+    subtitle:"Company Project | HBSPL | Next.js · Django",
+    description:"A live hiring platform built for my company, HBSPL, with a Next.js frontend and a Django backend. Worked on it full stack, from the user interface to the server and database.",
+    tags:["Next.js","React","Django","Python","REST API","SEO"],
+    color:"#a855f7", icon:"🚀",
+    links:[
+      { label:"Live Site", url:"https://inhire.in/" },
     ],
   },
   {
@@ -219,21 +221,19 @@ function TypingRoles() {
   return <span style={{color:"#f59e0b",fontWeight:700}}>{text}<span style={{animation:"blink 1s step-end infinite"}}>|</span></span>;
 }
 
-function SkillBar({ skill }) {
-  const ref = useRef();
-  const v = useIntersection(ref);
-  const C = { Data:"#f59e0b","AI/ML":"#8b5cf6",Web:"#06b6d4",Viz:"#10b981",Tools:"#ec4899" };
-  const color = C[skill.category] || "#f59e0b";
+function SkillGroup({ group }) {
   return (
-    <div ref={ref} className="card">
-      <div style={{display:"flex",justifyContent:"space-between",gap:8,marginBottom:8}}>
-        <span style={{fontSize:".85rem",fontWeight:600}}>{skill.name}</span>
-        <span style={{fontSize:"11px",color,fontWeight:700}}>{skill.level}%</span>
+    <div className="card skillgroup" style={{"--c":group.color,height:"100%",borderTop:`2px solid ${group.color}`}}>
+      <div style={{display:"flex",alignItems:"center",gap:".75rem",marginBottom:"1rem"}}>
+        <span style={{fontSize:"1.3rem",background:`${group.color}18`,width:42,height:42,borderRadius:11,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{group.icon}</span>
+        <div style={{minWidth:0}}>
+          <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:".95rem"}}>{group.title}</div>
+          <div style={{fontSize:"10.5px",color:"#7a7290",marginTop:1}}>{group.items.length} {group.items.length === 1 ? "skill" : "skills"}</div>
+        </div>
       </div>
-      <div style={{height:6,background:"rgba(255,255,255,.06)",borderRadius:4,overflow:"hidden"}}>
-        <div style={{height:"100%",borderRadius:4,width:v?`${skill.level}%`:"0%",background:`linear-gradient(90deg,${color},${color}88)`,transition:"width 1.3s cubic-bezier(.16,1,.3,1)"}} />
+      <div style={{display:"flex",flexWrap:"wrap",gap:".5rem"}}>
+        {group.items.map(name => <span key={name} className="chip">{name}</span>)}
       </div>
-      <span style={{fontSize:"10px",color:"#5a5470",background:`${color}18`,padding:"2px 8px",borderRadius:20,border:`1px solid ${color}28`,marginTop:6,display:"inline-block"}}>{skill.category}</span>
     </div>
   );
 }
@@ -305,7 +305,8 @@ export default function Portfolio() {
 
         /* ── reset ── */
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;max-width:100%}
+        p,li,a,.card{overflow-wrap:break-word}
         body{overflow-x:hidden}
         img{max-width:100%;display:block}
         a{color:inherit;text-decoration:none}
@@ -319,6 +320,9 @@ export default function Portfolio() {
         .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.25rem;transition:border-color .3s,transform .3s,box-shadow .3s;min-width:0}
         .card:hover{border-color:rgba(245,158,11,.35);transform:translateY(-3px);box-shadow:0 12px 36px rgba(245,158,11,.07)}
         .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:600;background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.22);margin:2px}
+        .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:30px;font-size:12.5px;font-weight:500;color:#e8e6f0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:background .2s,border-color .2s}
+        .chip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--c,#f59e0b);flex-shrink:0}
+        .chip:hover{background:color-mix(in srgb,var(--c,#f59e0b) 14%,transparent);border-color:var(--c,#f59e0b)}
         .sh{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;letter-spacing:-1px;margin-bottom:.25rem}
         .sl{width:44px;height:4px;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:2px;margin-bottom:2rem}
         .lbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:8px;font-size:11.5px;color:#f59e0b;transition:all .2s;cursor:pointer;white-space:nowrap}
@@ -446,6 +450,19 @@ export default function Portfolio() {
           .card:hover{transform:none;box-shadow:none}
         }
 
+        /* ── touch devices: comfortable tap targets ── */
+        @media(pointer:coarse){
+          .lbtn{min-height:40px}
+          .npill{min-height:40px}
+          .chip{padding:8px 14px}
+        }
+
+        /* ── very large screens (TVs, 4K) ── */
+        @media(min-width:1700px){
+          .wrap,.herogrid{max-width:1400px!important}
+          html{font-size:17px}
+        }
+
         /* ── reduced motion ── */
         @media(prefers-reduced-motion:reduce){
           *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -504,7 +521,7 @@ export default function Portfolio() {
       </div>
 
       {/* ══ HERO ════════════════════════════════════════════ */}
-      <section id="about" style={{minHeight:"100vh",display:"flex",alignItems:"center",padding:"80px 5vw 60px",position:"relative",overflow:"hidden"}}>
+      <section id="about" style={{minHeight:"100vh",display:"flex",alignItems:"center",padding:"80px 5vw 60px",paddingLeft:"max(5vw, env(safe-area-inset-left))",paddingRight:"max(5vw, env(safe-area-inset-right))",position:"relative",overflow:"hidden"}}>
         {/* bg glows */}
         <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 70% 70% at 60% 45%,rgba(245,158,11,.06),transparent)",pointerEvents:"none"}} />
         <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 40% 50% at 15% 70%,rgba(239,68,68,.04),transparent)",pointerEvents:"none"}} />
@@ -589,7 +606,7 @@ export default function Portfolio() {
       </section>
 
       {/* ══ CONTENT ═════════════════════════════════════════ */}
-      <div style={{maxWidth:1200,margin:"0 auto",padding:"0 5vw"}}>
+      <div className="wrap" style={{maxWidth:1200,margin:"0 auto",padding:"0 5vw",paddingLeft:"max(5vw, env(safe-area-inset-left))",paddingRight:"max(5vw, env(safe-area-inset-right))"}}>
 
         {/* EDUCATION */}
         <section id="education" style={{padding:"70px 0"}}>
@@ -616,8 +633,8 @@ export default function Portfolio() {
         {/* SKILLS */}
         <section id="skills" style={{padding:"70px 0"}}>
           <FadeIn><div className="sh">Skills</div><div className="sl"/></FadeIn>
-          <div className="skillsgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(250px,100%),1fr))",gap:".9rem"}}>
-            {SKILLS.map((s,i) => <FadeIn key={s.name} delay={i*.05}><SkillBar skill={s}/></FadeIn>)}
+          <div className="skillsgrid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(min(300px,100%),1fr))",gap:"1.1rem"}}>
+            {SKILL_GROUPS.map((g,i) => <FadeIn key={g.title} delay={i*.08} style={{height:"100%"}}><SkillGroup group={g}/></FadeIn>)}
           </div>
         </section>
 
